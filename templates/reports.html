@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Page Heading -->
+
+<h1>Reports & analytics</h1>
+
+
+<!-- Report Filter and Export Form -->
+
+<form class="d-flex gap-2 flex-wrap mb-4">
+
+    <!-- Sales Year Filter -->
+
+    <input name="year"
+           type="number"
+           min="1"
+           max="9999"
+           value="{{ year }}"
+           placeholder="Sales year">
+
+
+    <!-- Sales Month Filter -->
+
+    <input name="month"
+           type="number"
+           min="1"
+           max="12"
+           value="{{ month }}"
+           placeholder="Sales month">
+
+
+    <!-- Apply Filter Button -->
+
+    <button class="btn btn-primary">
+
+        Apply
+
+    </button>
+
+
+    <!-- Export CSV Button -->
+
+    <button class="btn btn-outline-primary"
+            name="export"
+            value="csv">
+
+        Export CSV
+
+    </button>
+
+
+    <!-- Export PDF Button -->
+
+    <button class="btn btn-outline-primary"
+            name="export"
+            value="pdf">
+
+        Export PDF
+
+    </button>
+
+</form>
+
+
+<!-- Include Analytics Charts -->
+
+{% include 'charts.html' %}
+
+
+<!-- Report Summary Container -->
+
+<article class="mt-4">
+
+    <!-- Metrics Table -->
+
+    <table class="table">
+
+        <!-- Table Header -->
+
+        <thead>
+
+            <tr>
+
+                <th>Metric</th>
+
+                <th>Value</th>
+
+            </tr>
+
+        </thead>
+
+
+        <!-- Table Body -->
+
+        <tbody>
+
+            {% for k,v in rows %}
+
+                <tr>
+
+                    <!-- Metric Name -->
+
+                    <td>{{ k }}</td>
+
+
+                    <!-- Metric Value -->
+
+                    <td>{{ v }}</td>
+
+                </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</article>
+
+{% endblock %}

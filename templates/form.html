@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Dynamic Page Heading -->
+
+<h1>
+
+    {% if obj %}
+
+        Edit
+
+    {% else %}
+
+        New
+
+    {% endif %}
+
+    {{ k }}
+
+</h1>
+
+
+<!-- Form Container -->
+
+<article class="formcard">
+
+    <!-- Record Form -->
+
+    <form method="post">
+
+        <!-- CSRF Protection -->
+
+        {% csrf_token %}
+
+
+        <!-- Dynamic Django Form Fields -->
+
+        {{ form.as_p }}
+
+
+        <!-- Save Record Button -->
+
+        <button class="btn btn-primary">
+            Save record
+        </button>
+
+
+        <!-- Cancel Button -->
+
+        <a class="btn btn-light"
+           href="{% url 'records' k %}">
+
+            Cancel
+
+        </a>
+
+    </form>
+
+</article>
+
+{% endblock %}

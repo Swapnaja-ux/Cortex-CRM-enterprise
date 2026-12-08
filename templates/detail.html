@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Record Heading -->
+
+<h1>{{ obj }}</h1>
+
+
+<!-- Record Details Container -->
+
+<article>
+
+    <!-- Display Record Information -->
+
+    {% for label,value in values %}
+
+    <p>
+
+        <b>{{ label|title }}:</b>
+
+        {{ value|default_if_none:'—' }}
+
+    </p>
+
+    {% endfor %}
+
+
+    <!-- Check User Write Permission -->
+
+    {% if write %}
+
+
+    <!-- Edit Record Button -->
+
+    <a class="btn btn-primary"
+       href="{% url 'edit' k obj.pk %}">
+
+        Edit
+
+    </a>
+
+
+    <!-- Check Lead Conversion Status -->
+
+    {% if k == 'leads' and not obj.customer_id %}
+
+
+    <!-- Convert Lead into Customer -->
+
+    <form class="d-inline"
+          method="post"
+          action="{% url 'convert' obj.pk %}">
+
+        <!-- CSRF Protection -->
+
+        {% csrf_token %}
+
+
+        <!-- Convert Customer Button -->
+
+        <button class="btn btn-success">
+
+            Convert to customer
+
+        </button>
+
+    </form>
+
+    {% endif %}
+
+    {% endif %}
+
+
+    <!-- Back Button -->
+
+    <a class="btn btn-light"
+       href="{% url 'records' k %}">
+
+        Back
+
+    </a>
+
+</article>
+
+
+<!-- Customer History Section -->
+
+{% if k == 'customers' %}
+
+<article class="mt-3">
+
+    <h2>Customer history</h2>
+
+
+    <!-- Display Customer History -->
+
+    {% for o in history %}
+
+    <p>
+
+        {{ o }} · {{ o.created_at }}
+
+    </p>
+
+    {% empty %}
+
+    <p>No related records.</p>
+
+    {% endfor %}
+
+</article>
+
+{% endif %}
+
+{% endblock %}

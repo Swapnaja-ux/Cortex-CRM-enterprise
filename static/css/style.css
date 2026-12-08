@@ -1,0 +1,485 @@
+/* ==============================
+   Global Colour Variables
+================================ */
+
+:root {
+    --ink: #18243b;
+    --accent: #5146d9;
+}
+
+
+/* Universal Styling */
+
+* {
+    box-sizing: border-box;
+}
+
+
+/* Body Styling */
+
+body {
+    margin: 0;
+    background: #f4f6fb;
+    color: var(--ink);
+    font: 15px system-ui, sans-serif;
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* ==============================
+   Sidebar Navigation
+================================ */
+
+aside {
+    width: 240px;
+    background: #17233d;
+    color: white;
+    padding: 24px 18px;
+    flex-shrink: 0;
+}
+
+
+/* Sidebar Links */
+
+aside a {
+    display: block;
+    color: #dbe4f5;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 8px;
+    margin: 3px 0;
+}
+
+
+/* Sidebar Hover Effect */
+
+aside a:hover {
+    background: #344365;
+    color: white;
+}
+
+
+/* Brand Name */
+
+/* ==============================
+   Professional Company Branding
+================================ */
+
+aside .brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0;
+    margin: 0 0 25px 0;
+    overflow: hidden;
+}
+
+
+/* Company Logo */
+
+aside .brand-logo {
+    display: block;
+    width: 180px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+
+/* Remove Hover Background */
+
+/* ==============================
+   Professional Company Branding
+================================ */
+
+aside .brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0;
+    margin: 0 0 25px 0;
+    overflow: hidden;
+}
+
+
+/* Company Logo */
+
+aside .brand-logo {
+    display: block;
+    width: 180px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+
+/* Remove Hover Background */
+
+aside .brand:hover {
+    background: transparent;
+}
+
+
+/* Sidebar Section Labels */
+
+aside small {
+    color: #aab8d0;
+    letter-spacing: 2px;
+}
+
+
+/* Sidebar Icons */
+
+aside i {
+    width: 24px;
+}
+
+
+/* Logout Form */
+
+aside form {
+    margin-top: 24px;
+}
+
+
+/* ==============================
+   Main Content Area
+================================ */
+
+main {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* Top Navigation Header */
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    padding: 16px 28px;
+    border-bottom: 1px solid #e2e7ef;
+}
+
+
+/* Page Content */
+
+.content {
+    padding: 28px;
+}
+
+
+/* ==============================
+   Typography
+================================ */
+
+h1 {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+
+h2 {
+    font-size: 17px;
+    font-weight: 650;
+    margin-bottom: 20px;
+}
+
+
+/* Dashboard Breadcrumb */
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #68758d;
+    margin-bottom: 12px;
+}
+
+
+/* ==============================
+   Cards and Containers
+================================ */
+
+article {
+    background: white;
+    border: 1px solid #e2e7f0;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 5px 18px #17233c08;
+}
+
+
+/* ==============================
+   Dashboard Metrics
+================================ */
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 24px 0;
+}
+
+
+/* Metric Values */
+
+.metrics strong {
+    display: block;
+    font-size: 30px;
+    margin-top: 10px;
+}
+
+
+/* Metric Labels */
+
+.metrics small {
+    color: #63718b;
+}
+
+
+/* ==============================
+   Analytics Charts
+================================ */
+
+.chart {
+    height: 230px;
+}
+
+
+/* ==============================
+   Button Styling
+================================ */
+
+.btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+
+/* ==============================
+   Form Input Styling
+================================ */
+
+input,
+select,
+textarea {
+    border: 1px solid #ccd5e4;
+    border-radius: 7px;
+    padding: 10px;
+    max-width: 100%;
+}
+
+
+/* Form Card */
+
+.formcard {
+    max-width: 700px;
+}
+
+
+/* Form Labels */
+
+.formcard label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+
+/* Form Field Width */
+
+.formcard input:not([type=checkbox]),
+.formcard select,
+.formcard textarea {
+    width: 100%;
+}
+
+
+/* ==============================
+   Authentication Page
+================================ */
+
+.auth {
+    max-width: 450px;
+    margin: 60px auto;
+}
+
+
+/* Form Validation Errors */
+
+.errorlist {
+    color: #b42336;
+}
+
+
+/* ==============================
+   Data Table Styling
+================================ */
+
+.table td,
+.table th {
+    white-space: nowrap;
+    padding: 13px;
+}
+
+
+/* Table Header */
+
+.table th {
+    color: #64748b;
+    background: #f6f8fc;
+}
+
+
+/* ==============================
+   Mobile Navigation Button
+================================ */
+
+#menu {
+    display: none;
+}
+
+
+/* ==============================
+   Responsive Design - Tablets
+================================ */
+
+@media (max-width: 900px) {
+
+    /* Display Mobile Menu Button */
+
+    #menu {
+        display: block;
+    }
+
+
+    /* Hide Sidebar */
+
+    aside {
+        display: none;
+    }
+
+
+    /* Open Mobile Sidebar */
+
+    aside.open {
+        display: block;
+        position: fixed;
+        z-index: 10;
+        height: 100vh;
+        overflow: auto;
+        top: 0;
+        left: 0;
+        box-shadow: 0 0 0 100vmax #0004;
+    }
+
+
+    /* Adjust Menu Button Position */
+
+    body:has(aside.open) #menu {
+        position: relative;
+        z-index: 11;
+        margin-left: 240px;
+    }
+
+
+    /* Two Dashboard Cards Per Row */
+
+    .metrics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+
+    /* Adjust Content Padding */
+
+    .content {
+        padding: 16px;
+    }
+
+
+    /* Responsive Header */
+
+    header {
+        padding: 12px;
+        flex-wrap: wrap;
+    }
+
+}
+
+
+/* ==============================
+   Responsive Design - Mobile
+================================ */
+
+@media (max-width: 450px) {
+
+    /* One Dashboard Card Per Row */
+
+    .metrics {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* Updated Sidebar Background */
+
+#sidebar {
+    background: #050820;
+    overflow-x: hidden;
+}
+
+
+/* Updated Logo Size */
+
+#sidebar .brand-logo {
+    width: 160px;
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* Updated Sidebar Background */
+
+#sidebar {
+    background: #050820;
+    overflow-x: hidden;
+}
+
+
+/* Updated Logo Size */
+
+#sidebar .brand-logo {
+    width: 160px;
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* Updated Sidebar Background */
+
+#sidebar {
+    background: #050820;
+    overflow-x: hidden;
+}
+
+
+/* Updated Logo Size */
+
+#sidebar .brand-logo {
+    width: 160px;
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* Logo Spacing */
+
+#sidebar .brand {
+    margin-bottom: 15px;
+}

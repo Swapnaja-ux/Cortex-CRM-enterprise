@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Dashboard Breadcrumb -->
+
+<div class="eyebrow">
+    WORKSPACE / OVERVIEW
+</div>
+
+
+<!-- Dashboard Heading -->
+
+<h1>Business overview</h1>
+
+<p class="text-secondary">
+    Track relationships, revenue and team activity.
+</p>
+
+
+<!-- Dashboard Metrics Cards -->
+
+<div class="metrics">
+
+    {% for label,value in cards %}
+
+    <article>
+
+        <small>{{ label }}</small>
+
+        <strong>{{ value }}</strong>
+
+    </article>
+
+    {% endfor %}
+
+</div>
+
+
+<!-- Dashboard Analytics Charts -->
+
+{% include 'charts.html' %}
+
+
+<!-- Recent Business Activities -->
+
+<div class="row g-3 mt-2">
+
+
+    <!-- Recent Customers Section -->
+
+    <div class="col-lg-4">
+
+        <article>
+
+            <h2>Recent customers</h2>
+
+            {% for o in recent %}
+
+            <p>
+
+                <a href="{% url 'detail' 'customers' o.pk %}">
+                    {{ o }}
+                </a>
+
+            </p>
+
+            {% empty %}
+
+            <p>No customers yet.</p>
+
+            {% endfor %}
+
+        </article>
+
+    </div>
+
+
+    <!-- Recent Activity Section -->
+
+    <div class="col-lg-4">
+
+        <article>
+
+            <h2>Recent activity</h2>
+
+            {% for a in activities %}
+
+            <p>
+
+                {{ a.description }}
+
+                <small class="d-block text-secondary">
+
+                    {{ a.created_at }}
+
+                </small>
+
+            </p>
+
+            {% empty %}
+
+            <p>No activity yet.</p>
+
+            {% endfor %}
+
+        </article>
+
+    </div>
+
+
+    <!-- Upcoming Follow-ups Section -->
+
+    <div class="col-lg-4">
+
+        <article>
+
+            <h2>Upcoming follow-ups</h2>
+
+            {% for o in upcoming %}
+
+            <p>
+
+                <a href="{% url 'detail' 'followups' o.pk %}">
+                    {{ o }}
+                </a>
+
+                · {{ o.scheduled_at }}
+
+            </p>
+
+            {% empty %}
+
+            <p>No follow-ups.</p>
+
+            {% endfor %}
+
+        </article>
+
+    </div>
+
+</div>
+
+{% endblock %}

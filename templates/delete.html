@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Page Heading -->
+
+<h1>Delete record</h1>
+
+
+<!-- Delete Confirmation Container -->
+
+<article>
+
+    <!-- Warning Message -->
+
+    <p>
+        Delete {{ obj }}? This action cannot be undone.
+    </p>
+
+
+    <!-- Delete Form -->
+
+    <form method="post">
+
+        <!-- CSRF Protection -->
+
+        {% csrf_token %}
+
+
+        <!-- Confirm Delete Button -->
+
+        <button class="btn btn-danger">
+            Confirm delete
+        </button>
+
+
+        <!-- Cancel Button -->
+
+        <a class="btn btn-light" href="{% url 'records' k %}">
+            Cancel
+        </a>
+
+    </form>
+
+</article>
+
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Page Heading -->
+
+<h1>Search results</h1>
+
+
+<!-- Search Results Container -->
+
+<article>
+
+    <!-- Loop Through Search Results -->
+
+    {% for k,o in results %}
+
+        <p>
+
+            <!-- Display Module Name -->
+
+            {{ k|title }}
+
+            ·
+
+            <!-- Link to Record Details -->
+
+            <a href="{% url 'detail' k o.pk %}">
+
+                {{ o }}
+
+            </a>
+
+        </p>
+
+    {% empty %}
+
+        <!-- Message When No Results Are Found -->
+
+        <p>No matching records.</p>
+
+    {% endfor %}
+
+</article>
+
+{% endblock %}

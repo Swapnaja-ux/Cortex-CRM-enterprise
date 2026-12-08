@@ -1,0 +1,39 @@
+<!-- Charts Row -->
+
+<div class="row g-3">
+
+    <!-- Loop Through Available Charts -->
+
+    {% for chart in charts %}
+
+    <!-- Bootstrap Chart Column -->
+
+    <div class="col-lg-4">
+
+        <article>
+
+            <!-- Chart Title -->
+
+            <h2>{{ chart.title }}</h2>
+
+
+            <!-- Chart Container -->
+
+            <div class="chart">
+
+                <canvas id="chart{{ forloop.counter0 }}"></canvas>
+
+            </div>
+
+        </article>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+
+<!-- Convert Django Chart Data into JSON -->
+
+{{ charts|json_script:'chart-data' }}

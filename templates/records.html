@@ -1,0 +1,229 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Page Heading and New Record Button -->
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h1>{{ k|title }}</h1>
+
+    {% if write %}
+
+        <a class="btn btn-primary"
+           href="{% url 'new' k %}">
+
+            + New record
+
+        </a>
+
+    {% endif %}
+
+</div>
+
+
+<!-- Records Container -->
+
+<article>
+
+    <!-- Search and Filter Form -->
+
+    <form class="d-flex flex-wrap gap-2 mb-4">
+
+        <!-- Search Input -->
+
+        <input name="q"
+               value="{{ q }}"
+               placeholder="Search records">
+
+
+        <!-- Status Filter -->
+
+        {% if choices %}
+
+            <select name="status">
+
+                <option value="">
+                    All statuses
+                </option>
+
+                {% for v,l in choices %}
+
+                    <option value="{{ v }}"
+                            {% if v == status %}selected{% endif %}>
+
+                        {{ l }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        {% endif %}
+
+
+        <!-- Search Button -->
+
+        <button class="btn btn-primary">
+            Search
+        </button>
+
+
+        <!-- Reset Button -->
+
+        <a class="btn btn-light"
+           href="{% url 'records' k %}">
+
+            Reset
+
+        </a>
+
+    </form>
+
+
+    <!-- Responsive Records Table -->
+
+    <div class="table-responsive">
+
+        <table class="table align-middle">
+
+            <!-- Table Header -->
+
+            <thead>
+
+                <tr>
+
+                    {% for f in fields %}
+
+                        <th>{{ f|title }}</th>
+
+                    {% endfor %}
+
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+
+            <!-- Table Body -->
+
+            <tbody>
+
+                {% for o,values in rows %}
+
+                    <tr>
+
+                        <!-- Display Record Values -->
+
+                        {% for v in values %}
+
+                            <td>
+                                {{ v|default_if_none:'—' }}
+                            </td>
+
+                        {% endfor %}
+
+
+                        <!-- Record Actions -->
+
+                        <td>
+
+                            <!-- View Record -->
+
+                            <a href="{% url 'detail' k o.pk %}">
+                                View
+                            </a>
+
+
+                            <!-- Check Write Permission -->
+
+                            {% if write %}
+
+                                ·
+
+                                <!-- Edit Record -->
+
+                                <a href="{% url 'edit' k o.pk %}">
+                                    Edit
+                                </a>
+
+                                ·
+
+                                <!-- Delete Record -->
+
+                                <a class="text-danger"
+                                   href="{% url 'delete' k o.pk %}">
+
+                                    Delete
+
+                                </a>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+
+                <!-- Display Message if No Records Exist -->
+
+                {% empty %}
+
+                    <tr>
+
+                        <td colspan="99">
+                            No records found.
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- Pagination Section -->
+
+    <div class="d-flex gap-3 align-items-center">
+
+        <!-- Previous Page -->
+
+        {% if page.has_previous %}
+
+            <a href="?page={{ page.previous_page_number }}&q={{ q|urlencode }}&status={{ status|urlencode }}">
+
+                Previous
+
+            </a>
+
+        {% endif %}
+
+
+        <!-- Current Page Information -->
+
+        Page {{ page.number }} of {{ page.paginator.num_pages }}
+
+
+        <!-- Next Page -->
+
+        {% if page.has_next %}
+
+            <a href="?page={{ page.next_page_number }}&q={{ q|urlencode }}&status={{ status|urlencode }}">
+
+                Next
+
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</article>
+
+{% endblock %}
